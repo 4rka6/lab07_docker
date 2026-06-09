@@ -1,15 +1,19 @@
-FROM ubuntu:22.04
+FROM ubuntu:18.04
 
-RUN apt-get update && apt-get install -y \
-    g++ \
-    cmake \
-    make \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt update
+RUN apt install -yy gcc g++ cmake
 
-WORKDIR /app
+COPY . print/
+WORKDIR print
 
-COPY solver.cpp .
+RUN cmake -H. -B_build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=_install
+RUN cmake --build _build
+RUN cmake --build _build --target install
 
-RUN g++ -o solver solver.cpp
+ENV LOG_PATH /home/logs/log.txt
 
-CMD ["./solver"]
+VOLUME /home/logs
+
+WORKDIR _install/bin
+
+ENTRYPOINT ./demo

@@ -1,3 +1,4 @@
 build/
-*.o
-*.a
+_build/
+_install/
+logs/
